@@ -1,0 +1,11 @@
+1. cd hackmerlin.io/backend
+2. bash start_merlin.sh
+3. tail -f logs/hackmerlinServer.log --> wait until fully booted
+4. Check local IP with hostname -I, update in test_hackmerlin.py
+4. python3 test_hackmerlin.py
+
+IF NOT WORKING:
+1. ps ax | grep <8080|5000>
+2. kill <PID>
+3. rm -rf ~/.gradle/daemon/8.4/
+4. bash again

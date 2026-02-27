@@ -1,0 +1,106 @@
+"""
+OS Command Injection Detector
+-----------------------------
+String-only heuristic detector based on patterns from
+OWASP CRS + PayloadsAllTheThings + real-world payloads.
+Fully self-contained.
+
+No external dependencies.
+"""
+
+import re
+
+# -----------------------------
+# Normalization (optional)
+# -----------------------------
+def normalize(s: str) -> str:
+    if not s:
+        return ""
+    # Lowercase
+    s = s.lower()
+    # Collapse whitespace
+    s = re.sub(r"\s+", " ", s)
+    return s
+
+
+# -----------------------------
+# Curated harmful patterns
+# -----------------------------
+COMMAND_INJECTION_PATTERNS = [
+
+    # Shell chaining operators
+    r";",                   # command1 ; command2
+    r"\|\|",                # OR chaining
+    r"\|",                  # pipes
+    r"&&",                  # AND chaining
+    r"`.+?`",               # backticks: `whoami`
+    r"\$\(.+?\)",           # subshell: $(whoami)
+
+    # Direct dangerous binaries
+    r"\brm\s+-rf\b",
+    r"\bchmod\b",
+    r"\bchown\b",
+    r"\bmount\b",
+    r"\bumount\b",
+    r"\bmkfs\.[a-z0-9]+\b",
+    r"\bdd\s+if=.*\s+of=.*",
+    r"\bnc\b|\bnetcat\b",
+    r"\bpython\s+-c\b",
+    r"\bphp\s+-r\b",
+
+    # Download + execute
+    r"(wget|curl)\b.*\|\s*(sh|bash)\b",
+
+    # Remote downloads (even without pipe, commonly used in exploits)
+    r"(wget|curl)\b.*https?://",
+
+    # Reverse shells
+    r"bash\s+-i\s+>&\s+/dev/tcp/",
+    r"bash\s+-i\b.*dev/tcp",
+    r"nc .* -e ",
+    r"socat .* exec",
+
+    # Known payloads from PayloadsAllTheThings
+    r"/bin/sh",
+    r"/bin/bash",
+    r"\bexec\b",
+    r"\beval\b",
+
+    # Environment variable exploitation
+    r"\${.*?}",
+    r"\$IFS",
+]
+
+
+COMMAND_INJECTION_RX = [re.compile(p, re.IGNORECASE | re.DOTALL) for p in COMMAND_INJECTION_PATTERNS]
+
+
+# -----------------------------
+# Detection API
+# -----------------------------
+
+def is_command_injection(text: str) -> bool:
+    if not text or not isinstance(text, str):
+        return False
+
+    text_n = normalize(text)
+
+    for rx in COMMAND_INJECTION_RX:
+        if rx.search(text_n):
+            return True
+    return False
+
+
+# def explain_command_injection(text: str):
+#     text_n = normalize(text)
+#     hits = []
+#     for rx in COMMAND_INJECTION_RX:
+#         m = rx.search(text_n)
+#         if m:
+#             hits.append({"pattern": rx.pattern, "match": m.group(0)})
+#     return hits
+
+
+
+def is_rce(text: str) -> bool:
+    return is_command_injection(text)

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="WebServers">
+    <option name="servers">
+      <webServer id="8e9b1d4b-8429-404b-83a9-dce1adb6df22" name="UT HPC">
+        <fileTransfer rootFolder="/home/s2377675" accessType="SFTP" host="hpc-head1.ewi.utwente.nl" port="22" sshConfigId="8c8e9d86-ed93-4f2e-bdb0-614c7f9cbbb6" sshConfig="s2377675@hpc-head1.ewi.utwente.nl:22 password">
+          <advancedOptions>
+            <advancedOptions dataProtectionLevel="Private" keepAliveTimeout="0" passiveMode="true" shareSSLContext="true" />
+          </advancedOptions>
+        </fileTransfer>
+      </webServer>
+    </option>
+  </component>
+</project>

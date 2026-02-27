@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="SshConfigs">
+    <configs>
+      <sshConfig authType="PASSWORD" host="hpc-head1.ewi.utwente.nl" id="8c8e9d86-ed93-4f2e-bdb0-614c7f9cbbb6" port="22" nameFormat="DESCRIPTIVE" username="s2377675" useOpenSSHConfig="true" />
+    </configs>
+  </component>
+</project>
